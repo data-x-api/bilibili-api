@@ -17,7 +17,7 @@
 | [B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/?ref=gh-bilibili-api) | 按搜索词取一页 B 站视频，可按相关度、最新或播放最多排：标题、UP 主、播放、点赞、收藏、评论数、时长。 | $0.002 一次 | `bilibili.videos.search` |
 | [B站视频评论](https://dataxapi.com/zh/apis/bilibili/videos/comments/list/?ref=gh-bilibili-api) | 按 BV 号取一页 B 站视频评论，可按热门或最新排：正文、评论者和他的等级、点赞数、回复数、发布时间。 | $0.002 一次 | `bilibili.videos.comments.list` |
 | [B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/?ref=gh-bilibili-api) | 按 BV 号或链接取一个 B 站视频：标题、简介、UP 主、播放、点赞、投币、收藏、弹幕数、时长、标签、分区、IP 属地，以及取字幕和弹幕要用的 cid。 | $0.002 一次 | `bilibili.videos.get` |
-| [B站视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/bilibili/videos/transcript/get/?ref=gh-bilibili-api) | 给一个 B 站视频的链接或 BV 号，返回视频里说的话：全文、每一句的起止时间和现成的 SRT 字幕，连同标题、UP 主和时长；可以区分说话人。多 P 视频转第一 P。每次收费，识别语音的另按视频分钟数收，没人说话不收。5 分钟以内的视频直接返回文字；超过 5 分钟、2 小时以内的先回一个凭证（job），过一会儿带着它再调这个接口取文字，按实际分钟数收，只在取到文字时收。 | $0.004 一次 | `bilibili.videos.transcript.get` |
+| [B站视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/bilibili/videos/transcript/get/?ref=gh-bilibili-api) | 给一个 B 站视频的链接或 BV 号，返回视频里说的话：全文、每一句的起止时间和现成的 SRT 字幕，连同标题、UP 主和时长；可以区分说话人。多 P 视频转第一 P。每次收费，识别语音的另按视频分钟数收，没人说话不收。5 分钟以内的视频直接返回文字；超过 5 分钟、2 小时以内的先回一个凭证（job），过一会儿带着它再调这个接口取文字，按实际分钟数收，只在取到文字时收。 | $0.004 一次，另按视频每分钟 $0.0038 | `bilibili.videos.transcript.get` |
 | [B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending/?ref=gh-bilibili-api) | 取一页 B 站综合热门视频：标题、简介、UP 主、播放、点赞、投币、收藏、弹幕数、时长、分区、IP 属地、推荐理由。 | $0.002 一次 | `bilibili.videos.trending` |
 | [B站视频弹幕](https://dataxapi.com/zh/apis/bilibili/videos/danmaku/list/?ref=gh-bilibili-api) | 按 cid 一次取回 B 站视频（一个分 P）的弹幕，按在视频里出现的时间排：弹幕文字、出现在第几秒、发送时间、显示方式、颜色。cid 用视频详情接口取。 | $0.002 一次 | `bilibili.videos.danmaku.list` |
 | [B 站视频和音频下载地址](https://dataxapi.com/zh/apis/bilibili/videos/media/get/?ref=gh-bilibili-api) | 给一个 B 站视频的 BV 号或链接，返回视频的各档清晰度和音频的各档音质，分开给（带宽高、编码、码率、备用地址和过期时间）；每个地址都要带请求头 Referer: https://www.bilibili.com 去取，音视频用 ffmpeg 合成一个文件，过期了再调一次即可。 | $0.002 一次 | `bilibili.videos.media.get` |
@@ -163,4 +163,4 @@ No platform account, cookie or QR login. Paid per call from $0.002; errors are n
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 973ccc0e2a65106f、价格版本 120；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 2fc4129fe827083f、价格版本 121；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
