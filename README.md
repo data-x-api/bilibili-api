@@ -155,12 +155,122 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-Bilibili API: video search, video details, comments, uploaders and trending, through one key, paid per call.
+The Bilibili API from DataXAPI searches Bilibili videos by keyword and reads video details, comments, danmaku, transcripts, uploaders and popular lists as JSON. There are 14 endpoints from $0.002 a call, and you need no Bilibili account, cookie or wbi signature. Errors are not charged.
 
-No platform account, cookie or QR login. Paid per call from $0.002; errors are not charged. Free trial: up to 333 calls, no card. [Get a key](https://dataxapi.com/signin/?button=gh-bilibili-api) · [All endpoints](https://dataxapi.com/apis/?ref=gh-bilibili-api) · MCP: `https://api.dataxapi.com/mcp`.
+[Get a key](https://dataxapi.com/signin/?button=gh-bilibili-api) (free trial of up to 333 calls, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-bilibili-api) · [Prices](https://dataxapi.com/prices.json?ref=gh-bilibili-api)
+
+### All 14 endpoints
+
+#### Videos
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Bilibili video search](https://dataxapi.com/apis/bilibili/videos/search/?ref=gh-bilibili-api) | Get a page of Bilibili videos for search terms, by relevance, newest or most played: title, uploader, views, likes, saves, comments, length. | $0.002 a call | `bilibili.videos.search` |
+| [Bilibili video comments](https://dataxapi.com/apis/bilibili/videos/comments/list/?ref=gh-bilibili-api) | Get a page of comments on a Bilibili video by BV number, top or newest first: text, commenter and their level, likes, reply count, time posted. | $0.002 a call | `bilibili.videos.comments.list` |
+| [Bilibili video detail](https://dataxapi.com/apis/bilibili/videos/get/?ref=gh-bilibili-api) | Get one Bilibili video by BV number or link: title, description, uploader, views, likes, coins, saves, danmaku count, length, tags, section, IP location, and the cid that subtitles and danmaku are asked for by. | $0.002 a call | `bilibili.videos.get` |
+| [Bilibili video transcript (video to text)](https://dataxapi.com/apis/bilibili/videos/transcript/get/?ref=gh-bilibili-api) | Give a Bilibili video's link or BV number and get what is said in it: the whole text, each sentence with its start and end time, and ready SRT subtitles, with the title, uploader and length; speakers can be told apart. A video in several parts is transcribed from its first. Charged a call, plus by the minute of video when its speech is recognised. A video of up to 5 minutes comes back as text; one over 5 minutes and up to 2 hours is answered at once with a job: call again with it a little later for the text, charged by its actual minutes and only when the text is delivered. | $0.004 a call, plus $0.0038 a minute of video | `bilibili.videos.transcript.get` |
+| [Bilibili popular videos](https://dataxapi.com/apis/bilibili/videos/trending/?ref=gh-bilibili-api) | Get a page of Bilibili's popular videos: title, description, uploader, views, likes, coins, saves, danmaku count, length, section, IP location, why it is recommended. | $0.002 a call | `bilibili.videos.trending` |
+| [Bilibili video danmaku](https://dataxapi.com/apis/bilibili/videos/danmaku/list/?ref=gh-bilibili-api) | Get the danmaku (bullet comments) of a Bilibili video, one part by its cid, all at once in the order they appear: text, the second it appears at, when it was sent, how it is shown, colour. The video detail endpoint gives the cid. | $0.002 a call | `bilibili.videos.danmaku.list` |
+| [Bilibili video downloader](https://dataxapi.com/apis/bilibili/videos/media/get/?ref=gh-bilibili-api) | Give a Bilibili video by BV number or link and get its picture in each quality and its sound in each quality, apart (with width, height, codec, bit rate, backup addresses and when each expires). Fetch every address with the header Referer: https://www.bilibili.com, join picture and sound with ffmpeg, and once they expire, call again. | $0.002 a call | `bilibili.videos.media.get` |
+
+#### Accounts
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Bilibili user profile](https://dataxapi.com/apis/bilibili/users/get/?ref=gh-bilibili-api) | Get a Bilibili user's profile by user number: name, bio, avatar, verification and what it says, follower and following counts, number of videos, likes received in all, account level, live room link. | $0.002 a call | `bilibili.users.get` |
+| [Bilibili user videos](https://dataxapi.com/apis/bilibili/users/videos/list/?ref=gh-bilibili-api) | Get a page of the videos a Bilibili user uploaded, newest first: title, description, views, comments, danmaku count, length, time published. | $0.002 a call | `bilibili.users.videos.list` |
+| [Bilibili user search](https://dataxapi.com/apis/bilibili/users/search/?ref=gh-bilibili-api) | Search Bilibili uploaders by terms, a page at a time: user number (mid), name, avatar, followers. With the mid, get the uploader's profile and videos. | $0.002 a call | `bilibili.users.search` |
+| [Bilibili user posts](https://dataxapi.com/apis/bilibili/users/posts/list/?ref=gh-bilibili-api) | Page through a Bilibili account's feed by UID: videos, image posts and reposts with text, date, likes, comments and pinned mark. | $0.002 a call | `bilibili.users.posts.list` |
+
+#### Comments
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Bilibili comment replies](https://dataxapi.com/apis/bilibili/comments/replies/list/?ref=gh-bilibili-api) | Get a page of replies to a Bilibili comment, by the comment's ID and its video's BV number: text, replier, likes, what it answers, time posted. | $0.002 a call | `bilibili.comments.replies.list` |
+
+#### Trends and hot lists
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Bilibili hot searches](https://dataxapi.com/apis/bilibili/trends/list/?ref=gh-bilibili-api) | Get Bilibili's current hot search terms, up to 50, with rank, heat and the words the list shows for each. | $0.002 a call | `bilibili.trends.list` |
+
+#### Backup versions of the endpoints above
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Bilibili user videos (backup)](https://dataxapi.com/apis/bilibili/backup/users/videos/list/?ref=gh-bilibili-api) | The backup of Bilibili user videos, to call when the original cannot serve: the same parameters and result (without the description and the comment count), at a higher price. | $0.03 a call | `bilibili.backup.users.videos.list` |
+
+### Quick start
+
+[Create a key](https://dataxapi.com/signin/?button=gh-bilibili-api), then:
+
+```bash
+export DATAXAPI_API_KEY=dx_...
+curl -G "https://api.dataxapi.com/v1/bilibili/videos/search" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'query=机械键盘'
+```
+
+The same call in Python:
+
+```python
+# pip install dataxapi
+from dataxapi import DataXAPI
+
+dx = DataXAPI()  # reads DATAXAPI_API_KEY
+result = dx.bilibili.videos.search(query="机械键盘")
+print(result["data"])
+```
+
+Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
+
+### Use it in Claude, Cursor or ChatGPT (MCP)
+
+Claude Code:
+
+```bash
+claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
+```
+
+Cursor, in `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "dataxapi": {
+      "url": "https://api.dataxapi.com/mcp",
+      "headers": {
+        "Authorization": "Bearer dx_..."
+      }
+    }
+  }
+}
+```
+
+ChatGPT and Claude on the web or desktop: add a custom connector with the address `https://api.dataxapi.com/mcp` and sign in to DataXAPI when asked. No key to paste.
+
+Then ask in plain words, for example: "Find popular Bilibili videos about mechanical keyboards and tell me what the comments ask for." Your AI can look up endpoints and prices free before it spends anything.
+
+### Questions
+
+**Do I need a Bilibili account?**
+
+No. One DataXAPI key is all you need. You sign up with an email address or a Google account.
+
+**Am I charged when a call fails?**
+
+No, errors are not charged. `meta.billing.amount` in each answer is what that call cost, in US dollars.
+
+**How do I get the next page?**
+
+Where an answer has a `page.next_cursor`, send it back as `cursor` with the same parameters. Each page is a call of its own.
+
+**How is this different from the Bilibili open platform?**
+
+The [open platform's scopes](https://member.bilibili.com/arcopen/user/config/scopetype) cover the authorising user's own profile, data, videos, articles and live room, and none of them is a search. DataXAPI reads public videos by keyword, any video's details and comments and any uploader's videos.
 
 ## License
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2fc4129fe827083f、价格版本 121；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 903644e396e7436a、价格版本 131；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
