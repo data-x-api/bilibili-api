@@ -273,4 +273,4 @@ The [open platform's scopes](https://member.bilibili.com/arcopen/user/config/sco
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 903644e396e7436a、价格版本 131；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 3e91a9267e4d952f、价格版本 133；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
