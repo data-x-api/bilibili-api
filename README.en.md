@@ -121,13 +121,13 @@ Paste a list of links, or an uploader's page, into [bulk-video-transcripts](http
 
 ### Bilibili MCP server for Claude and Cursor
 
-DataXAPI's MCP server has 10+ Bilibili endpoints: video search, video details, comments and replies, uploaders and their videos, the popular list and hot searches. In Claude, Cursor or ChatGPT you ask in a sentence at $0.002 a call, with no account or wbi signature of yours.
+DataXAPI's MCP server has 10+ Bilibili endpoints: video search, video details, comments and replies, uploaders and their videos, the popular list and hot searches. In Claude, Cursor or ChatGPT you ask in a sentence at $0.002 a call, with no account or wbi signature of yours. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/bilibili-mcp/?ref=gh-bilibili-api
 
 ### China social media data API: one key for Xiaohongshu, Douyin, WeChat
 
-Four things decide an aggregated API: whether it covers the platforms, whether its responses share one shape, how it charges, and whether an AI can use it. DataXAPI puts Xiaohongshu, Douyin, WeChat Official Accounts, Channels and Search, Bilibili, Kuaishou, Weibo, Zhihu and global platforms on one key, 400+ endpoints in one response shape, paid per call, usable from Claude, Cursor and ChatGPT.
+Four things decide an aggregated API: whether it covers the platforms, whether its responses share one shape, how it charges, and whether an AI can use it. DataXAPI puts Xiaohongshu, Douyin, WeChat Official Accounts, Channels and Search, Bilibili, Kuaishou, Weibo, Zhihu and global platforms on one key, 400+ endpoints in one response shape, paid per call, usable from Claude, Cursor and ChatGPT. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/one-key-china-social-data-api/?ref=gh-bilibili-api
 
@@ -153,4 +153,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 2ab257e9aaf88344, price book 161; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-bilibili-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog bcc5f20474afd972, price book 169; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-bilibili-api) has the current ones.</sub>

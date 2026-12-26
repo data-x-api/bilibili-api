@@ -113,37 +113,37 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### B站 API 有哪些？视频、评论、UP 主数据怎么取
 
-B 站开放平台给 UP 主管理自己频道用，权限里没有搜索；要按关键词找视频、读任一视频的详情和评论、任一 UP 主的投稿和热门榜，用第三方数据接口。DataXAPI 有十几个 B 站接口，每次 $0.002 起，不用你的账号和 Cookie，也不用处理 wbi 签名。
+B 站开放平台给 UP 主管理自己频道用，权限里没有搜索；要按关键词找视频、读任一视频的详情和评论、任一 UP 主的投稿和热门榜，用第三方数据接口。DataXAPI 有十几个 B 站接口，每次 $0.002 起，不用你的账号和 Cookie，也不用处理 wbi 签名。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/bilibili-data-apis/?ref=gh-bilibili-api
 
 ### B 站评论怎么批量导出
 
-1,000 条评论约 $0.1：按 BV 号一页页调 bilibili.videos.comments.list，每页 20 条、$0.002，写成表格。回复要另调一个接口。弹幕数也能取。
+1,000 条评论约 $0.1：按 BV 号一页页调 bilibili.videos.comments.list，每页 20 条、$0.002，写成表格。回复要另调一个接口。弹幕数也能取。DataXAPI 有十几个B站接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/export-bilibili-comments/?ref=gh-bilibili-api
 
 ### B 站 412 和 wbi 是什么
 
-这是两件事。412 是一个 HTTP 状态码，开源工具反馈是 B 站风控拦了请求。wbi 是 B 站部分网页请求上的签名，地址里能看到，比如 /x/space/wbi/arc/search。用数据接口两个都不用处理：搜索一页 $0.002，你只带 Key 和关键词。
+这是两件事。412 是一个 HTTP 状态码，开源工具反馈是 B 站风控拦了请求。wbi 是 B 站部分网页请求上的签名，地址里能看到，比如 /x/space/wbi/arc/search。用数据接口两个都不用处理：搜索一页 $0.002，你只带 Key 和关键词。DataXAPI 有十几个B站接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/bilibili-412-wbi/?ref=gh-bilibili-api
 
 ### B 站 -352 风控校验失败是什么意思
 
--352 是 B 站网页接口返回的代码，提示语是“风控校验失败”。我们没有查到 B 站的公开说明，开源工具反馈是取账号投稿时遇到，和出口 IP、会话有关。用数据接口不用处理它：账号投稿一页 $0.002，你只带 Key 和用户编号。
+-352 是 B 站网页接口返回的代码，提示语是“风控校验失败”。我们没有查到 B 站的公开说明，开源工具反馈是取账号投稿时遇到，和出口 IP、会话有关。用数据接口不用处理它：账号投稿一页 $0.002，你只带 Key 和用户编号。DataXAPI 有十几个B站接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/bilibili-352-risk-control/?ref=gh-bilibili-api
 
 ### B 站视频评论怎么按最新时间取？
 
-1 个参数：bilibili.videos.comments.list 传 BV 号和 sort=latest，从最新的评论往前翻，每页 $0.002；默认 popular 是按热门排。两种排法每页都约 20 条。
+1 个参数：bilibili.videos.comments.list 传 BV 号和 sort=latest，从最新的评论往前翻，每页 $0.002；默认 popular 是按热门排。两种排法每页都约 20 条。DataXAPI 有十几个B站接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/bilibili-comments-newest-first/?ref=gh-bilibili-api
 
 ### B站 MCP：在 Claude、Cursor 里查 B站视频和评论
 
-DataXAPI 的 MCP 服务里有十几个 B 站接口：视频搜索、视频详情、评论和回复、UP 主和投稿、综合热门和热搜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，每次 $0.002，不用你的账号，也不用处理 wbi 签名。
+DataXAPI 的 MCP 服务里有十几个 B 站接口：视频搜索、视频详情、评论和回复、UP 主和投稿、综合热门和热搜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，每次 $0.002，不用你的账号，也不用处理 wbi 签名。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/bilibili-mcp/?ref=gh-bilibili-api
 
@@ -177,4 +177,4 @@ DataXAPI 的 MCP 服务里有十几个 B 站接口：视频搜索、视频详情
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2ab257e9aaf88344、价格版本 161；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 bcc5f20474afd972、价格版本 169；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
