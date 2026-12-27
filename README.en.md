@@ -17,6 +17,14 @@ The Bilibili API from DataXAPI searches Bilibili videos by keyword and reads vid
 | Every video of an uploader | [`bilibili.users.videos.list`](https://dataxapi.com/apis/bilibili/users/videos/list/?ref=gh-bilibili-api) | $0.002 a call |  |
 | What is said in a video | [`bilibili.videos.transcript.get`](https://dataxapi.com/apis/bilibili/videos/transcript/get/?ref=gh-bilibili-api) | $0.004 a call, plus $0.0038 a minute of video |  |
 
+## No code: export free on the site
+
+Open the page, paste a link and save the CSV. **No sign-up**, free, with a daily limit:
+
+- [Bilibili comment export](https://dataxapi.com/tools/bilibili-comment-export/?ref=gh-bilibili-api): the first 100
+
+To export while you browse, use the [browser extension](https://dataxapi.com/tools/browser-extension/?ref=gh-bilibili-api): one click saves comments, posts and search results to Excel, pay per use past the free part.
+
 ## Quick start
 
 [Create a key](https://dataxapi.com/signin/?button=gh-bilibili-api), put it in `DATAXAPI_API_KEY`, then:
@@ -153,4 +161,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 974cce55a7e1570e, price book 184; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-bilibili-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog a9552af8358abaeb, price book 186; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-bilibili-api) has the current ones.</sub>

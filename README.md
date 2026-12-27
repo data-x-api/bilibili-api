@@ -18,6 +18,14 @@
 | B 站视频转文字 | [`bilibili.videos.transcript.get`](https://dataxapi.com/zh/apis/bilibili/videos/transcript/get/?ref=gh-bilibili-api) | $0.004 一次，另按视频每分钟 $0.0038 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/video-to-text-xiaohongshu-bilibili-douyin.md) |
 | 取热搜榜 | [`bilibili.trends.list`](https://dataxapi.com/zh/apis/bilibili/trends/list/?ref=gh-bilibili-api) | $0.002 一次 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/hot-lists-to-one-table.md) |
 
+## 不写代码：网页上先免费导出
+
+打开网页，贴一条链接就能导出，存成 CSV。**不用注册**，免费，每天次数有限：
+
+- [B 站评论导出](https://dataxapi.com/zh/tools/bilibili-comment-export/?ref=gh-bilibili-api)：前 100 条
+
+边看边导，装[浏览器插件](https://dataxapi.com/zh/tools/browser-extension/?ref=gh-bilibili-api)：在网页上点一下，评论、作品和搜索结果存成 Excel，超出免费的部分按次付费。
+
 ## 快速开始
 
 1. [注册拿 Key](https://dataxapi.com/zh/signin/?button=gh-bilibili-api)（`dx_` 开头），放进环境变量：`export DATAXAPI_API_KEY=dx_...`
@@ -177,4 +185,4 @@ DataXAPI 的 MCP 服务里有十几个 B 站接口：视频搜索、视频详情
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 974cce55a7e1570e、价格版本 184；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 a9552af8358abaeb、价格版本 186；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
