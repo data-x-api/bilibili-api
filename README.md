@@ -185,4 +185,4 @@ DataXAPI 的 MCP 服务里有十几个 B 站接口：视频搜索、视频详情
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 a9552af8358abaeb、价格版本 186；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 1c94505808e40aac、价格版本 190；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-bilibili-api) 为准。</sub>
